@@ -17,6 +17,12 @@ get:
       required: true
       schema:
         type: string
+    - in: query
+      name: topics
+      description: Include the list of topics for each study
+      schema:
+        type: boolean
+        default: false
   responses:
     "200":
       description: The list of studies.

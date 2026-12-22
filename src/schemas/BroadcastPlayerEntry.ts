@@ -1,5 +1,6 @@
 import * as z from "minizod";
 
+import { BroadcastPlayerPerformance } from "./BroadcastPlayerPerformance";
 import { BroadcastPlayerTiebreak } from "./BroadcastPlayerTiebreak";
 import { BroadcastPlayerWithFed } from "./BroadcastPlayerWithFed";
 import { StatByFideTC } from "./StatByFideTC";
@@ -11,7 +12,7 @@ const BroadcastPlayerEntry = z.intersection(
     played: z.optional(z.int()),
     ratingDiffs: z.optional(StatByFideTC),
     ratingsMap: z.optional(StatByFideTC),
-    performances: z.optional(StatByFideTC),
+    performances: z.optional(BroadcastPlayerPerformance),
     tiebreaks: z.optional(
       z.array(BroadcastPlayerTiebreak).check(z.maxLength(5)),
     ),

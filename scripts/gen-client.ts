@@ -108,7 +108,7 @@ const SchemaSchemaExampleRef = z
 
 const ResponseContentBaseContent = z.object({
   schema: SchemaSchema,
-  example: SchemaSchemaExampleRef.optional(),
+  example: z.union([SchemaSchemaExampleRef, z.string()]).optional(),
   examples: z
     .record(
       z.string(),

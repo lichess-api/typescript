@@ -5,6 +5,7 @@ const StudyMetadata = z.object({
   name: z.string(),
   createdAt: z.int(),
   updatedAt: z.int(),
+  topics: z.optional(z.array(z.string())),
 });
 
 type StudyMetadata = z.infer<typeof StudyMetadata>;
