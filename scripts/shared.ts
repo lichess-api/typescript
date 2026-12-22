@@ -176,6 +176,7 @@ const SchemaSchemaObject = BaseSchema.extend({
 
 const SchemaSchemaObjectAdditionalProperties = BaseSchema.extend({
   type: z.literal("object").optional(),
+  propertyNames: SchemaUnparsed.optional(),
   additionalProperties: SchemaUnparsed,
 })
   .strict()
@@ -400,13 +401,17 @@ function convertToZod(schema: Schema, prefix: string = ""): ConvertResult {
         return { zodSchema: "z.boolean()", refs: [] } as const;
       }
       case "additionalProperties": {
-        const { zodSchema: valueSchemaStr, refs } = convertToZod(
+        const value = convertToZod(
           parseUnparsed(schema.additionalProperties),
           prefix,
         );
+        const key = schema.propertyNames
+          ? convertToZod(parseUnparsed(schema.propertyNames), prefix)
+          : { zodSchema: "z.string()", refs: [] };
+        const allRefs = new Set([...key.refs, ...value.refs]);
         return {
-          zodSchema: `z.record(z.string(), ${valueSchemaStr})`,
-          refs,
+          zodSchema: `z.record(${key.zodSchema}, ${value.zodSchema})`,
+          refs: Array.from(allRefs),
         } as const;
       }
       case "object": {

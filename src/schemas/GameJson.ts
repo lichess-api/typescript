@@ -21,6 +21,7 @@ const GameJson = z.object({
   players: GamePlayers,
   initialFen: z.optional(z.string()),
   winner: z.optional(GameColor),
+  abortedBy: z.optional(GameColor),
   opening: z.optional(GameOpening),
   moves: z.optional(z.string()),
   pgn: z.optional(z.string()),

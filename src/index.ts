@@ -380,17 +380,6 @@ export class Lichess {
   }
 
   /**
-   * Set my kid mode status
-   */
-  async accountKidPost(params: { v: boolean }) {
-    const path = "/api/account/kid";
-    return await this.requestor.post(
-      { path, query: params },
-      { 200: { kind: "json", schema: schemas.Ok } },
-    );
-  }
-
-  /**
    * Export one game
    */
   async gamePgn(
@@ -2015,10 +2004,21 @@ export class Lichess {
   /**
    * List studies of a user
    */
-  async studyListMetadata(params: { username: string }) {
+  async studyListMetadata(params: { username: string } & { topics?: boolean }) {
     const path = `/api/study/by/${params.username}`;
     return await this.requestor.get(
-      { path },
+      { path, query: { topics: params.topics } },
+      { 200: { kind: "ndjson", schema: schemas.StudyMetadata } },
+    );
+  }
+
+  /**
+   * List studies I contribute to
+   */
+  async studyListMember(params: { topics?: boolean }) {
+    const path = "/api/study/member";
+    return await this.requestor.get(
+      { path, query: params },
       { 200: { kind: "ndjson", schema: schemas.StudyMetadata } },
     );
   }
@@ -3579,7 +3579,12 @@ export class Lichess {
    * Send a private message
    */
   async inboxUsername(
-    params: { username: string } & { body: { text: string } },
+    params: { username: string } & {
+      body: {
+        text: string;
+        destToken?: string;
+      };
+    },
   ) {
     const path = `/inbox/${params.username}`;
     return await this.requestor.post(
@@ -3828,25 +3833,6 @@ export class Lichess {
   }
 
   /**
-   * Masters database
-   */
-  async openingExplorerMaster(params: {
-    fen?: string;
-    play?: string;
-    since?: number;
-    until?: number;
-    moves?: number;
-    topGames?: number;
-  }) {
-    const path = "/masters";
-    const baseUrl = "https://explorer.lichess.org";
-    return await this.requestor.get(
-      { path, query: params, baseUrl },
-      { 200: { kind: "json", schema: schemas.OpeningExplorerMasters } },
-    );
-  }
-
-  /**
    * Lichess games
    */
   async openingExplorerLichess(params: {
@@ -3866,7 +3852,44 @@ export class Lichess {
     const baseUrl = "https://explorer.lichess.org";
     return await this.requestor.get(
       { path, query: params, baseUrl },
-      { 200: { kind: "json", schema: schemas.OpeningExplorerLichess } },
+      {
+        200: { kind: "json", schema: schemas.OpeningExplorerLichess },
+        400: { kind: "mixed" },
+      },
+    );
+  }
+
+  /**
+   * Masters database
+   */
+  async openingExplorerMaster(params: {
+    fen?: string;
+    play?: string;
+    since?: string;
+    until?: string;
+    moves?: number;
+    topGames?: number;
+  }) {
+    const path = "/masters";
+    const baseUrl = "https://explorer.lichess.org";
+    return await this.requestor.get(
+      { path, query: params, baseUrl },
+      {
+        200: { kind: "json", schema: schemas.OpeningExplorerMasters },
+        400: { kind: "mixed" },
+      },
+    );
+  }
+
+  /**
+   * OTB master game
+   */
+  async openingExplorerMasterGame(params: { gameId: string }) {
+    const path = `/masters/pgn/${params.gameId}`;
+    const baseUrl = "https://explorer.lichess.org";
+    return await this.requestor.get(
+      { path, baseUrl },
+      { 200: { kind: "chess-pgn" }, 404: { kind: "mixed" } },
     );
   }
 
@@ -3890,19 +3913,40 @@ export class Lichess {
     const baseUrl = "https://explorer.lichess.org";
     return await this.requestor.get(
       { path, query: params, baseUrl },
-      { 200: { kind: "ndjson", schema: schemas.OpeningExplorerPlayer } },
+      {
+        200: { kind: "ndjson", schema: schemas.OpeningExplorerPlayer },
+        400: { kind: "mixed" },
+        503: { kind: "mixed" },
+      },
     );
   }
 
   /**
-   * OTB master game
+   * Broadcast games (experimental)
    */
-  async openingExplorerMasterGame(params: { gameId: string }) {
-    const path = `/masters/pgn/${params.gameId}`;
+  async openingExplorerBroadcasts(params: {
+    variant?: schemas.VariantKey;
+    fen?: string;
+    play?: string;
+    player?: number;
+    color?: "white" | "black";
+    speeds?: schemas.Speed[];
+    ratings?: (0 | 1000 | 1200 | 1400 | 1600 | 1800 | 2000 | 2200 | 2500)[];
+    since?: string;
+    until?: string;
+    moves?: number;
+    topGames?: number;
+    recentGames?: number;
+    history?: boolean;
+  }) {
+    const path = "/broadcasts";
     const baseUrl = "https://explorer.lichess.org";
     return await this.requestor.get(
-      { path, baseUrl },
-      { 200: { kind: "chess-pgn" } },
+      { path, query: params, baseUrl },
+      {
+        200: { kind: "json", schema: schemas.OpeningExplorerBroadcasts },
+        400: { kind: "mixed" },
+      },
     );
   }
 

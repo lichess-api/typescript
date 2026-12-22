@@ -6,6 +6,7 @@ import { Speed } from "./Speed";
 
 const OpeningExplorerPlayerGame = z.object({
   id: z.string(),
+  url: z.string(),
   winner: z.union([GameColor, z.null()]),
   speed: Speed,
   mode: z.literal(["rated", "casual"]),

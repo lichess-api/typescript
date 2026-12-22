@@ -23,10 +23,8 @@ const OpeningExplorerLichess = z.object({
   topGames: z.array(
     z.intersection(z.object({ uci: z.string() }), OpeningExplorerLichessGame),
   ),
-  recentGames: z.optional(
-    z.array(
-      z.intersection(z.object({ uci: z.string() }), OpeningExplorerLichessGame),
-    ),
+  recentGames: z.array(
+    z.intersection(z.object({ uci: z.string() }), OpeningExplorerLichessGame),
   ),
   history: z.optional(
     z.array(
