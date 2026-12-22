@@ -1,0 +1,26 @@
+name: Sync Lichess Specs
+description: Copy OpenAPI specs from lichess-org/api into specs/
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout lichess-org/api
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: lichess-org/api
+        ref: master
+        path: lichess-api
+        fetch-depth: 1
+
+    - name: Copy files
+      shell: bash
+      run: |
+        rm -rf specs/*
+
+        mkdir -p specs/schemas specs/tags
+
+        cp -r lichess-api/doc/specs/schemas/.         specs/schemas/
+        cp -r lichess-api/doc/specs/tags/.            specs/tags/
+        cp    lichess-api/doc/specs/lichess-api.yaml  specs/lichess-api.yaml
+
+        rm -rf lichess-api

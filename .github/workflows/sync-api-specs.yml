@@ -1,0 +1,38 @@
+name: Sync API Specs
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync-specs:
+    name: Sync API Specs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.BOT_PAT }}
+
+      - name: Sync Lichess specs
+        uses: ./.github/actions/sync-lichess-specs
+
+      - name: Create or update Pull Request
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          token: ${{ secrets.BOT_PAT }}
+          commit-message: "chore: sync api specs"
+          title: "chore: sync api specs"
+          committer: Roman [bot] <bot@rman.dev>
+          author: Roman [bot] <bot@rman.dev>
+          body: Sync API specs without regenerating
+          branch: sync-api-specs
+          delete-branch: true
+          assignees: gameroman
+          reviewers: gameroman
+          labels: update-api
