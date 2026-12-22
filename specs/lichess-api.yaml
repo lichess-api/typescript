@@ -1,6 +1,6 @@
 openapi: "3.1.0"
 info:
-  version: 2.0.178
+  version: 2.0.189
   title: Lichess.org API reference
   contact:
     name: "Lichess.org API"
@@ -36,6 +36,7 @@ info:
     - [Java general API](https://github.com/tors42/chariot)
     - [JavaScript & TypeScript general API](https://github.com/devjiwonchoi/equine)
     - [Rust general API](https://github.com/obazin/litchee)
+    - [Go general API](https://github.com/Sstandby/lichess-go)
     - [LichessNET - C# API Wrapper](https://github.com/Rabergsel/LichessNET)
     - [.NET general API](https://github.com/Dblike/LichessSharp)
 
@@ -502,6 +503,9 @@ paths:
   /api/study/by/{username}:
     $ref: "./tags/studies/api-study-by-username.yaml"
 
+  /api/study/member:
+    $ref: "./tags/studies/api-study-member.yaml"
+
   /api/study/{studyId}/{chapterId}:
     $ref: "./tags/studies/api-study-studyId-chapterId.yaml"
 
@@ -796,17 +800,20 @@ paths:
   /api/token/test:
     $ref: "./tags/oauth/api-token-test.yaml"
 
+  /lichess:
+    $ref: "./tags/openingexplorer/lichess.yaml"
+
   /masters:
     $ref: "./tags/openingexplorer/masters.yaml"
 
-  /lichess:
-    $ref: "./tags/openingexplorer/lichess.yaml"
+  /masters/pgn/{gameId}:
+    $ref: "./tags/openingexplorer/masters-pgn-gameId.yaml"
 
   /player:
     $ref: "./tags/openingexplorer/player.yaml"
 
-  /masters/pgn/{gameId}:
-    $ref: "./tags/openingexplorer/masters-pgn-gameId.yaml"
+  /broadcasts:
+    $ref: "./tags/openingexplorer/broadcasts.yaml"
 
   /standard:
     $ref: "./tags/tablebase/standard.yaml"

@@ -3,24 +3,34 @@ type: object
 properties:
   id:
     type: string
+  url:
+    type: string
+    description: Path of the game on lichess.org, `/game/{id}`
   winner:
     oneOf:
       - $ref: "./GameColor.yaml"
       - type: "null"
   speed:
     $ref: "./Speed.yaml"
+  mode:
+    type: string
+    enum:
+      - rated
+      - casual
   white:
     $ref: "./OpeningExplorerGamePlayer.yaml"
   black:
     $ref: "./OpeningExplorerGamePlayer.yaml"
   year:
-    type: number
+    type: integer
   month:
-    type: [string, "null"]
+    type: string
 
 required:
   - id
+  - url
   - winner
+  - mode
   - white
   - black
   - year
