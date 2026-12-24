@@ -2673,6 +2673,27 @@ export class Lichess {
   }
 
   /**
+   * Get approved streamer channels
+   */
+  async streamerChannels() {
+    const path = "/api/streamer/channels";
+    return await this.requestor.get(
+      { path },
+      {
+        200: {
+          kind: "ndjson",
+          schema: z.object({
+            _id: z.string(),
+            tier: z.literal([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
+            twitch: z.optional(z.string()),
+            youtube: z.optional(z.string()),
+          }),
+        },
+      },
+    );
+  }
+
+  /**
    * Get crosstable
    */
   async apiCrosstable(
