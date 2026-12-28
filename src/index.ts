@@ -3943,7 +3943,7 @@ export class Lichess {
   }
 
   /**
-   * Broadcast games (experimental)
+   * Broadcast games
    */
   async openingExplorerBroadcasts(params: {
     variant?: schemas.VariantKey;
